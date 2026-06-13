@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncMe Minimal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="app-header">
+            <h1 class="logo">SyncMe</h1>
+            <div id="status" class="status-indicator">● SYNC</div>
+        </header>
+
+        <main class="player-section">
+            <div class="media-container">
+                <video id="mediaPlayer" playsinline></video>
+                <div id="audioDetails" class="audio-view" style="display: none;">
+                    <img id="albumCover" src="" alt="Cover">
+                    <div class="track-text">
+                        <h2 id="songTitle">未知歌曲</h2>
+                        <p id="songArtist">未知艺术家</p>
+                    </div>
+                </div>
+                <div id="playOverlay" class="play-overlay">
+                    <button id="startBtn">START</button>
+                </div>
+            </div>
+
+            <!-- 极简歌词占位 -->
+            <div id="lyricsContainer" class="lyrics-view" style="display: none;">
+                <div id="lyricsText" class="lyrics-scroll"></div>
+            </div>
+            
+            <div class="controls-bar">
+                <span id="currentTime" class="time">00:00</span>
+                <input type="range" id="progressBar" value="0" min="0" max="100" step="0.1">
+                <span id="duration" class="time">00:00</span>
+            </div>
+            
+            <div id="adminControls" class="admin-tools" style="display: none;">
+                <button id="adminToggleBtn" class="play-btn">PLAY</button>
+                <button onclick="document.getElementById('library').classList.toggle('open')">LIBRARY</button>
+                <label for="mediaUpload" class="upload-btn">UPLOAD</label>
+                <input type="file" id="mediaUpload" hidden accept="video/*,audio/*">
+            </div>
+        </main>
+
+        <!-- 折叠式媒体库 -->
+        <div id="library" class="library-panel">
+            <h3 class="lib-title">MEDIA LIBRARY</h3>
+            <span id="uploadStatus"></span>
+            <ul id="mediaList" class="media-list"></ul>
+            <div class="dev-stats">
+                Offset: <span id="offsetVal">0ms</span> | Drift: <span id="driftVal">0ms</span>
+            </div>
+            <div id="fileName" class="current-file"></div>
+        </div>
+
+    </div>
+
+    <div id="localIp" class="local-ip-hint"></div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="app.js"></script>
+</body>
+</html>
